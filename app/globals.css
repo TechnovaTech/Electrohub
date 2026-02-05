@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .delay-700 {
+    animation-delay: 700ms;
+  }
+  
+  .animate-scroll {
+    animation: scroll 20s linear infinite;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@layer base {
+  :root {
+    /* Primary blue from Flipkart/Amazon style */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    
+    /* Vibrant blue primary color */
+    --primary: 219 89% 42%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Orange accent like Flipkart */
+    --secondary: 24 100% 52%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Soft grays and neutrals */
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 24 100% 52%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Danger/Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders and inputs */
+    --border: 0 0% 89%;
+    --input: 0 0% 95%;
+    --ring: 219 89% 42%;
+    
+    --radius: 0.375rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 13%;
+    --sidebar-primary: 219 89% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 24 100% 52%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 89%;
+    --sidebar-ring: 219 89% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-blue-700 px-6 py-2.5 rounded-md font-medium transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-orange-600 px-6 py-2.5 rounded-md font-medium transition-colors;
+  }
+  
+  .product-card {
+    @apply bg-white border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300;
+  }
+  
+  .discount-badge {
+    @apply absolute top-3 right-3 bg-destructive text-destructive-foreground px-2.5 py-1 rounded text-sm font-bold;
+  }
+}
